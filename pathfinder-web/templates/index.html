@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Path Finder Visualizer</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}" />
+</head>
+<body data-rows="{{ rows }}" data-cols="{{ cols }}">
+  <main class="page">
+    <header class="top-bar">
+      <div class="title-block">
+        <div class="title-row">
+          <span class="title-dot" aria-hidden="true"></span>
+          <h1>Path Finder Visualizer</h1>
+        </div>
+      </div>
+
+      <div class="status-card" role="status" aria-live="polite">
+        <span class="status-label">STATUS</span>
+        <div class="status-value">
+          <span class="status-dot" aria-hidden="true"></span>
+          <span id="statusText">BFS selected &mdash; Press SPACE to run</span>
+        </div>
+      </div>
+    </header>
+
+    <section class="toolbar" aria-label="Controls">
+      <div class="toolbar-group">
+        <label for="algorithmSelect">Algorithm</label>
+        <select id="algorithmSelect">
+          <option value="bfs">BFS (1)</option>
+          <option value="dfs">DFS (2)</option>
+          <option value="astar">A* (3)</option>
+        </select>
+
+        <button type="button" class="mode-btn active" data-mode="start">Start</button>
+        <button type="button" class="mode-btn" data-mode="goal">Finish</button>
+        <button type="button" class="mode-btn" data-mode="wall">Wall</button>
+        <button type="button" class="mode-btn" data-mode="erase">Erase</button>
+      </div>
+
+      <div class="toolbar-group">
+        <button type="button" id="runBtn" class="btn-run">Run (Space)</button>
+        <button type="button" id="clearPathBtn">Clear Path</button>
+        <button type="button" id="resetBtn">Reset (R)</button>
+      </div>
+    </section>
+
+    <section class="board-card">
+      <div class="board-meta">
+        <div class="legend">
+          <span class="legend-item">
+            <i class="swatch start"></i>
+            Start <strong id="startCoord">(16, 13)</strong>
+          </span>
+          <span class="legend-item">
+            <i class="swatch goal"></i>
+            Finish <strong id="goalCoord">(2, 2)</strong>
+          </span>
+          <span class="legend-item">
+            <i class="swatch wall"></i>
+            Wall
+          </span>
+          <span class="legend-item">
+            <i class="swatch visited"></i>
+            Visited
+          </span>
+          <span class="legend-item">
+            <i class="swatch path"></i>
+            Path
+          </span>
+        </div>
+
+        <div id="cellCoord" class="cell-coord">Cell: (-, -)</div>
+      </div>
+
+      <div class="grid-frame">
+        <div id="grid" class="grid" aria-label="20 by 20 pathfinding grid"></div>
+      </div>
+    </section>
+  </main>
+
+  <script src="{{ url_for('static', filename='app.js') }}"></script>
+</body>
+</html>
